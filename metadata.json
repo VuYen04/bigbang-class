@@ -1,0 +1,6 @@
+{
+  "name": "BIGBANG CLASS",
+  "description": "BIGBANG CLASS — Modern full-stack online learning platform with role-based dashboards for students, teachers, and administrators, real-time notifications, coursework, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
