@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Clock, FileText, Paperclip, Send, X } from 'lucide-react';
 import { EmptyState } from '../../components/common/EmptyState';
 import { FileUploader, UploadedFileMeta } from '../../components/common/FileUploader';
+import { useSocket } from '../../contexts/SocketContext';
 import { useToast } from '../../contexts/ToastContext';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { api, getErrorMessage } from '../../services/api';
-import { Assignment } from '../../types';
+import { Assignment, NotificationItem } from '../../types';
 import {
   formatViDate,
   formatViDateTime,
@@ -14,6 +15,7 @@ import {
 
 export function StudentAssignmentsPage() {
   const { showToast } = useToast();
+  const { socket } = useSocket();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -27,12 +29,26 @@ export function StudentAssignmentsPage() {
     api
       .get('/assignments')
       .then((res) => setAssignments(res.data.assignments || []))
+      .catch((error) => showToast(getErrorMessage(error), 'error'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     loadAssignments();
   }, [loadAssignments]);
+
+  useEffect(() => {
+    if (!socket) return;
+    const refreshOnAssignment = (notification: NotificationItem) => {
+      if (notification.type === 'assignment') loadAssignments();
+    };
+    socket.on('notification:new', refreshOnAssignment);
+    socket.on('connect', loadAssignments);
+    return () => {
+      socket.off('notification:new', refreshOnAssignment);
+      socket.off('connect', loadAssignments);
+    };
+  }, [socket, loadAssignments]);
 
   const openModal = (item: Assignment) => {
     setSelected(item);

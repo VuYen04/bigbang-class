@@ -19,6 +19,12 @@ import { Submission } from './models/Submission';
 import { SystemConfig } from './models/SystemConfig';
 import { User } from './models/User';
 import { UserSetting } from './models/UserSetting';
+import systemConfigData from './data/system-config.json' with { type: 'json' };
+import adminData from './data/admin.json' with { type: 'json' };
+import teachersData from './data/teachers.json' with { type: 'json' };
+import studentsData from './data/students.json' with { type: 'json' };
+import categoriesData from './data/categories.json' with { type: 'json' };
+import coursesData from './data/courses.json' with { type: 'json' };
 
 export async function seedDatabaseIfEmpty(): Promise<void> {
   const userCount = await User.countDocuments();
@@ -36,65 +42,24 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
   console.log('[Seed] Đang khởi tạo dữ liệu tiếng Việt cho BIGBANG CLASS...');
   const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
-  await SystemConfig.create({
-    key: 'global',
-    allowTeacherSelfRegister: false,
-    maintenanceMode: false,
-    maxUploadSizeMb: 25,
-    platformNotice: 'Học kỳ Mùa Thu 2026 đã mở cổng ghi danh cho toàn bộ các lộ trình học tập.',
-  });
+  await SystemConfig.create(systemConfigData);
 
   const admin = await User.create({
-    fullName: 'Nguyễn Minh Phương',
-    email: 'admin@bigbangclass.edu',
+    ...adminData,
     password: hashedPassword,
     role: 'admin',
     status: 'active',
-    bio: 'Quản trị viên nền tảng phụ trách vận hành học thuật và kiểm định chất lượng chương trình.',
   });
 
-  const teachers = await User.insertMany([
-    {
-      fullName: 'TS. Trần Thảo Vy',
-      email: 'sarah.chen@bigbangclass.edu',
-      password: hashedPassword,
-      role: 'teacher',
-      status: 'active',
-      bio: 'Kiến trúc sư Full-Stack với 11 năm xây dựng hệ thống TypeScript & React phân tán.',
-    },
-    {
-      fullName: 'ThS. Lê Hoàng Nam',
-      email: 'marcus.reed@bigbangclass.edu',
-      password: hashedPassword,
-      role: 'teacher',
-      status: 'active',
-      bio: 'Chuyên gia Thiết kế Sản phẩm số, hệ thống Design Token và trải nghiệm đa thiết bị.',
-    },
-    {
-      fullName: 'Cô Nguyễn Khánh Linh',
-      email: 'linh.nguyen@bigbangclass.edu',
-      password: hashedPassword,
-      role: 'teacher',
-      status: 'active',
-      bio: 'Trưởng nhóm Khoa học Dữ liệu & Hạ tầng Đám mây đồng hành cùng các lớp đại học.',
-    },
-  ]);
+  const teachers = await User.insertMany(teachersData.map((teacher) => ({
+    ...teacher,
+    password: hashedPassword,
+    role: 'teacher',
+    status: 'active',
+  })));
 
-  const studentProfiles = [
-    { fullName: 'Nguyễn Gia Bảo', email: 'alex.rivera@bigbangclass.edu' },
-    { fullName: 'Trần Quang Minh', email: 'minh.tran@bigbangclass.edu' },
-    { fullName: 'Phạm Bảo Ngọc', email: 'chloe.bennett@bigbangclass.edu' },
-    { fullName: 'Lê Đức Anh', email: 'lucas.meyer@bigbangclass.edu' },
-    { fullName: 'Võ Thanh Hà', email: 'hannah.kim@bigbangclass.edu' },
-    { fullName: 'Đặng Quốc Huy', email: 'noah.patel@bigbangclass.edu' },
-    { fullName: 'Hoàng Mai Anh', email: 'sofia.morales@bigbangclass.edu' },
-    { fullName: 'Bùi Tuấn Kiệt', email: 'ethan.brooks@bigbangclass.edu' },
-    { fullName: 'Đỗ Ngọc Hân', email: 'yuki.sato@bigbangclass.edu' },
-    { fullName: 'Phan Nhật Tân', email: 'amara.okafor@bigbangclass.edu' },
-  ];
-
-  const students = await User.insertMany(
-    studentProfiles.map((s) => ({
+    const students = await User.insertMany(
+    studentsData.map((s) => ({
       ...s,
       password: hashedPassword,
       role: 'student',
@@ -111,180 +76,17 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
     })),
   );
 
-  const categories = await Category.insertMany([
-    {
-      name: 'Kỹ thuật Web',
-      slug: 'web-engineering',
-      description: 'Kiến trúc Frontend hiện đại, RESTful API, cơ sở dữ liệu và hệ thống thời gian thực.',
-      icon: 'Code2',
-      status: 'active',
-    },
-    {
-      name: 'Thiết kế Sản phẩm',
-      slug: 'product-design',
-      description: 'Hệ thống giao diện, nghiên cứu người dùng, tạo mẫu tương tác và Design Tokens.',
-      icon: 'Palette',
-      status: 'active',
-    },
-    {
-      name: 'Khoa học Dữ liệu',
-      slug: 'data-science',
-      description: 'Mô hình thống kê, phân tích dữ liệu Python, trực quan hóa và học máy ứng dụng.',
-      icon: 'BarChart3',
-      status: 'active',
-    },
-    {
-      name: 'Cloud & DevOps',
-      slug: 'cloud-devops',
-      description: 'Đóng gói container, tự động hóa CI/CD và vận hành hạ tầng đám mây bền vững.',
-      icon: 'Cloud',
-      status: 'active',
-    },
-    {
-      name: 'Tăng trưởng & Marketing',
-      slug: 'growth-marketing',
-      description: 'Chiến lược tiếp cận người dùng, phân tích chuyển đổi và ra mắt sản phẩm.',
-      icon: 'Megaphone',
-      status: 'active',
-    },
-  ]);
+  const categories = await Category.insertMany(categoriesData);
 
-  const coursesData = [
-    {
-      title: 'Kiến trúc Full-Stack MERN & Hệ thống Thời gian thực',
-      slug: 'full-stack-mern-architecture',
-      description:
-        'Thiết kế và triển khai ứng dụng web hoàn chỉnh với React, TypeScript, Express, MongoDB, bảo mật JWT và giao tiếp thời gian thực Socket.io.',
-      thumbnail: '/src/assets/images/course_fullstack_web_1795957010160.jpg',
-      category: categories[0]._id,
-      teacher: teachers[0]._id,
-      level: 'Intermediate',
-      objectives: [
-        'Thiết kế RESTful API chuẩn mực với Express và lược đồ Mongoose',
-        'Triển khai xác thực JWT access/refresh token và phân quyền theo vai trò',
-        'Xây dựng thông báo lớp học và cập nhật tiến độ thời gian thực bằng Socket.io',
-      ],
-      requirements: ['Biết JavaScript/TypeScript cơ bản', 'Quen thuộc với HTML & CSS'],
-      status: 'Published',
-      startDate: dayjs().subtract(14, 'day').toDate(),
-      endDate: dayjs().add(45, 'day').toDate(),
-      maxStudents: 150,
-      estimatedDuration: '8 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-mern-live',
-    },
-    {
-      title: 'Thiết kế Giao diện UI/UX & Hệ thống Component',
-      slug: 'ui-ux-product-design-systems',
-      description:
-        'Làm chủ phân cấp thị giác, độ tương phản đạt chuẩn truy cập, lưới responsive và hệ thống token thiết kế cho sản phẩm hiện đại.',
-      thumbnail: '/src/assets/images/course_uiux_design_1795957010558.jpg',
-      category: categories[1]._id,
-      teacher: teachers[1]._id,
-      level: 'Beginner',
-      objectives: [
-        'Xây dựng thang chữ rõ ràng và bảng màu đạt chuẩn tương phản WCAG AA',
-        'Tổ chức bố cục đa thiết bị mượt mà từ desktop, tablet tới điện thoại',
-        'Thiết kế prototype tương tác và bàn giao thông số chuẩn cho lập trình viên',
-      ],
-      requirements: ['Yêu thích sản phẩm số', 'Không yêu cầu kinh nghiệm thiết kế trước đó'],
-      status: 'Published',
-      startDate: dayjs().subtract(10, 'day').toDate(),
-      endDate: dayjs().add(35, 'day').toDate(),
-      maxStudents: 120,
-      estimatedDuration: '6 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-uiux-studio',
-    },
-    {
-      title: 'Khoa học Dữ liệu Ứng dụng & Trực quan hóa',
-      slug: 'applied-data-science-analytics',
-      description:
-        'Biến đổi tập dữ liệu thực tế phức tạp thành mô hình dự báo tin cậy và dashboard trực quan giàu thông tin.',
-      thumbnail: '/src/assets/images/course_data_science_1795957011394.jpg',
-      category: categories[2]._id,
-      teacher: teachers[2]._id,
-      level: 'Intermediate',
-      objectives: [
-        'Làm sạch, chuẩn hóa và kiểm tra chất lượng dữ liệu đa biến',
-        'Xây dựng quy trình hồi quy và phân loại có kiểm chứng chéo rõ ràng',
-        'Truyền đạt phát hiện dữ liệu bằng biểu đồ và bảng số liệu kỷ luật',
-      ],
-      requirements: ['Kiến thức đại số cơ bản', 'Tư duy lập trình căn bản'],
-      status: 'Published',
-      startDate: dayjs().subtract(7, 'day').toDate(),
-      endDate: dayjs().add(50, 'day').toDate(),
-      maxStudents: 100,
-      estimatedDuration: '8 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-data-lab',
-    },
-    {
-      title: 'Hạ tầng Cloud & Tự động hóa Quy trình DevOps',
-      slug: 'cloud-infrastructure-devops',
-      description:
-        'Triển khai dịch vụ container ổn định với kiểm thử tự động, cô lập môi trường, giám sát sức khỏe và phát hành không gián đoạn.',
-      thumbnail: '/src/assets/images/course_cloud_devops_1795957011603.jpg',
-      category: categories[3]._id,
-      teacher: teachers[2]._id,
-      level: 'Advanced',
-      objectives: [
-        'Đóng gói ứng dụng Node.js và React bằng Docker gọn nhẹ, bảo mật',
-        'Tự động hóa pipeline build, lint, test và triển khai liên tục',
-        'Cấu hình giới hạn truy cập, HTTPS và ghi nhận log có cấu trúc',
-      ],
-      requirements: ['Sử dụng thành thạo dòng lệnh', 'Đã từng triển khai ứng dụng web'],
-      status: 'Published',
-      startDate: dayjs().subtract(3, 'day').toDate(),
-      endDate: dayjs().add(60, 'day').toDate(),
-      maxStudents: 80,
-      estimatedDuration: '7 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-cloud-ops',
-    },
-    {
-      title: 'Chiến lược Tăng trưởng Số & Phân tích Ra mắt Sản phẩm',
-      slug: 'digital-growth-product-launch',
-      description:
-        'Kết nối định vị sản phẩm, phễu thu hút người dùng, vòng lặp giữ chân và chỉ số cohort thành kế hoạch ra mắt bài bản.',
-      thumbnail: '/src/assets/images/course_digital_marketing_1795957011622.jpg',
-      category: categories[4]._id,
-      teacher: teachers[1]._id,
-      level: 'Beginner',
-      objectives: [
-        'Xác định thông điệp chân dung khách hàng mục tiêu và chỉ số chuyển đổi',
-        'Thiết kế trang đích tối ưu dựa trên dữ liệu hành vi thực tế',
-        'Triển khai thử nghiệm A/B có kiểm chứng tránh chỉ số ảo',
-      ],
-      requirements: ['Quan tâm tới ra mắt sản phẩm và tăng trưởng số'],
-      status: 'Published',
-      startDate: dayjs().add(2, 'day').toDate(),
-      endDate: dayjs().add(40, 'day').toDate(),
-      maxStudents: 180,
-      estimatedDuration: '5 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-growth',
-    },
-    {
-      title: 'Mẫu thiết kế TypeScript & Tối ưu Hiệu năng Frontend',
-      slug: 'typescript-frontend-performance',
-      description:
-        'Viết ứng dụng React an toàn kiểu dữ liệu với kiến trúc state sạch, tách bundle hợp lý, tối ưu render và kiểm thử tự động.',
-      thumbnail: '/src/assets/images/course_fullstack_web_1795957010160.jpg',
-      category: categories[0]._id,
-      teacher: teachers[0]._id,
-      level: 'Advanced',
-      objectives: [
-        'Mô hình hóa kiểu dữ liệu chặt chẽ và hợp đồng API an toàn bằng TypeScript',
-        'Loại bỏ re-render dư thừa và tối ưu tốc độ tải trang',
-        'Viết kiểm thử đơn vị ổn định với node:test',
-      ],
-      requirements: ['Từ 6 tháng kinh nghiệm React trở lên'],
-      status: 'Published',
-      startDate: dayjs().add(5, 'day').toDate(),
-      endDate: dayjs().add(48, 'day').toDate(),
-      maxStudents: 90,
-      estimatedDuration: '6 tuần',
-      meetingUrl: 'https://meet.google.com/bigbang-ts-perf',
-    },
-  ];
+  const coursesToInsert = coursesData.map(({ categoryIndex, teacherIndex, startDayOffset, endDayOffset, ...course }) => ({
+    ...course,
+    category: categories[categoryIndex]._id,
+    teacher: teachers[teacherIndex]._id,
+    startDate: dayjs().add(startDayOffset, 'day').toDate(),
+    endDate: dayjs().add(endDayOffset, 'day').toDate(),
+  }));
 
-  const courses = await Course.insertMany(coursesData);
+  const courses = await Course.insertMany(coursesToInsert);
 
   const courseLessonsMap = new Map<string, Array<{ _id: Types.ObjectId; title: string }>>();
 

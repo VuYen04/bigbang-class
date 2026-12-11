@@ -6,11 +6,13 @@ import { createApp } from './backend/app';
 import { connectDatabase } from './backend/config/db';
 import { env } from './backend/config/env';
 import { seedDatabaseIfEmpty } from './backend/seed';
+import { syncAssignmentData } from './backend/services/assignmentDataService';
 import { initSocketServer } from './backend/sockets/index';
 
 async function bootstrap() {
   await connectDatabase();
   await seedDatabaseIfEmpty();
+  await syncAssignmentData();
 
   const app = createApp();
   const httpServer = http.createServer(app);

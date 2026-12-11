@@ -6,6 +6,7 @@ import { Course } from '../models/Course';
 import { Enrollment } from '../models/Enrollment';
 import { Submission } from '../models/Submission';
 import { logActivity } from '../services/activityService';
+import { syncAssignmentData } from '../services/assignmentDataService';
 import {
   broadcastNotificationToUsers,
   createAndSendNotification,
@@ -137,6 +138,8 @@ router.post(
       status: ['Draft', 'Published', 'Closed'].includes(status) ? status : 'Published',
     });
 
+    await syncAssignmentData();
+
     if (assignment.status === 'Published') {
       const enrollments = await Enrollment.find({ course: course._id }).select('student');
       await broadcastNotificationToUsers(
@@ -187,6 +190,7 @@ router.patch(
     if (['Draft', 'Published', 'Closed'].includes(body.status)) assignment.status = body.status;
 
     await assignment.save();
+    await syncAssignmentData();
     res.json({ assignment });
   }),
 );
@@ -204,6 +208,7 @@ router.delete(
     }
     await Submission.deleteMany({ assignment: assignment._id });
     await assignment.deleteOne();
+    await syncAssignmentData();
     res.json({ message: 'Đã xóa bài tập' });
   }),
 );

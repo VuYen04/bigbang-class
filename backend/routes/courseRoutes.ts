@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { AuthedRequest, optionalAuth, requireAuth, requireRole } from '../middlewares/auth';
 import { asyncHandler, HttpError } from '../middlewares/errorHandler';
 import { Assignment } from '../models/Assignment';
+import { syncAssignmentData } from '../services/assignmentDataService';
 import { Chapter } from '../models/Chapter';
 import { Course } from '../models/Course';
 import { CourseAnnouncement } from '../models/CourseAnnouncement';
@@ -354,6 +355,7 @@ router.delete(
       CourseAnnouncement.deleteMany({ course: course._id }),
       course.deleteOne(),
     ]);
+    await syncAssignmentData();
 
     res.json({ message: 'Đã xóa khóa học thành công' });
   }),

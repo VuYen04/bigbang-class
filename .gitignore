@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+backend/data/assignments.json
+backend/data/assignments-*.tmp

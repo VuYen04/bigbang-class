@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Kỹ thuật Web",
+    "slug": "web-engineering",
+    "description": "Kiến trúc Frontend hiện đại, RESTful API, cơ sở dữ liệu và hệ thống thời gian thực.",
+    "icon": "Code2",
+    "status": "active"
+  },
+  {
+    "name": "Thiết kế Sản phẩm",
+    "slug": "product-design",
+    "description": "Hệ thống giao diện, nghiên cứu người dùng, tạo mẫu tương tác và Design Tokens.",
+    "icon": "Palette",
+    "status": "active"
+  },
+  {
+    "name": "Khoa học Dữ liệu",
+    "slug": "data-science",
+    "description": "Mô hình thống kê, phân tích dữ liệu Python, trực quan hóa và học máy ứng dụng.",
+    "icon": "BarChart3",
+    "status": "active"
+  },
+  {
+    "name": "Cloud & DevOps",
+    "slug": "cloud-devops",
+    "description": "Đóng gói container, tự động hóa CI/CD và vận hành hạ tầng đám mây bền vững.",
+    "icon": "Cloud",
+    "status": "active"
+  },
+  {
+    "name": "Tăng trưởng & Marketing",
+    "slug": "growth-marketing",
+    "description": "Chiến lược tiếp cận người dùng, phân tích chuyển đổi và ra mắt sản phẩm.",
+    "icon": "Megaphone",
+    "status": "active"
+  }
+]

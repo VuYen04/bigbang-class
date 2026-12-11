@@ -1,0 +1,144 @@
+[
+  {
+    "title": "Kiến trúc Full-Stack MERN & Hệ thống Thời gian thực",
+    "slug": "full-stack-mern-architecture",
+    "description": "Thiết kế và triển khai ứng dụng web hoàn chỉnh với React, TypeScript, Express, MongoDB, bảo mật JWT và giao tiếp thời gian thực Socket.io.",
+    "thumbnail": "/src/assets/images/course_fullstack_web_1795957010160.jpg",
+    "categoryIndex": 0,
+    "teacherIndex": 0,
+    "level": "Intermediate",
+    "objectives": [
+      "Thiết kế RESTful API chuẩn mực với Express và lược đồ Mongoose",
+      "Triển khai xác thực JWT access/refresh token và phân quyền theo vai trò",
+      "Xây dựng thông báo lớp học và cập nhật tiến độ thời gian thực bằng Socket.io"
+    ],
+    "requirements": [
+      "Biết JavaScript/TypeScript cơ bản",
+      "Quen thuộc với HTML & CSS"
+    ],
+    "status": "Published",
+    "startDayOffset": -14,
+    "endDayOffset": 45,
+    "maxStudents": 150,
+    "estimatedDuration": "8 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-mern-live"
+  },
+  {
+    "title": "Thiết kế Giao diện UI/UX & Hệ thống Component",
+    "slug": "ui-ux-product-design-systems",
+    "description": "Làm chủ phân cấp thị giác, độ tương phản đạt chuẩn truy cập, lưới responsive và hệ thống token thiết kế cho sản phẩm hiện đại.",
+    "thumbnail": "/src/assets/images/course_uiux_design_1795957010558.jpg",
+    "categoryIndex": 1,
+    "teacherIndex": 1,
+    "level": "Beginner",
+    "objectives": [
+      "Xây dựng thang chữ rõ ràng và bảng màu đạt chuẩn tương phản WCAG AA",
+      "Tổ chức bố cục đa thiết bị mượt mà từ desktop, tablet tới điện thoại",
+      "Thiết kế prototype tương tác và bàn giao thông số chuẩn cho lập trình viên"
+    ],
+    "requirements": [
+      "Yêu thích sản phẩm số",
+      "Không yêu cầu kinh nghiệm thiết kế trước đó"
+    ],
+    "status": "Published",
+    "startDayOffset": -10,
+    "endDayOffset": 35,
+    "maxStudents": 120,
+    "estimatedDuration": "6 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-uiux-studio"
+  },
+  {
+    "title": "Khoa học Dữ liệu Ứng dụng & Trực quan hóa",
+    "slug": "applied-data-science-analytics",
+    "description": "Biến đổi tập dữ liệu thực tế phức tạp thành mô hình dự báo tin cậy và dashboard trực quan giàu thông tin.",
+    "thumbnail": "/src/assets/images/course_data_science_1795957011394.jpg",
+    "categoryIndex": 2,
+    "teacherIndex": 2,
+    "level": "Intermediate",
+    "objectives": [
+      "Làm sạch, chuẩn hóa và kiểm tra chất lượng dữ liệu đa biến",
+      "Xây dựng quy trình hồi quy và phân loại có kiểm chứng chéo rõ ràng",
+      "Truyền đạt phát hiện dữ liệu bằng biểu đồ và bảng số liệu kỷ luật"
+    ],
+    "requirements": [
+      "Kiến thức đại số cơ bản",
+      "Tư duy lập trình căn bản"
+    ],
+    "status": "Published",
+    "startDayOffset": -7,
+    "endDayOffset": 50,
+    "maxStudents": 100,
+    "estimatedDuration": "8 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-data-lab"
+  },
+  {
+    "title": "Hạ tầng Cloud & Tự động hóa Quy trình DevOps",
+    "slug": "cloud-infrastructure-devops",
+    "description": "Triển khai dịch vụ container ổn định với kiểm thử tự động, cô lập môi trường, giám sát sức khỏe và phát hành không gián đoạn.",
+    "thumbnail": "/src/assets/images/course_cloud_devops_1795957011603.jpg",
+    "categoryIndex": 3,
+    "teacherIndex": 2,
+    "level": "Advanced",
+    "objectives": [
+      "Đóng gói ứng dụng Node.js và React bằng Docker gọn nhẹ, bảo mật",
+      "Tự động hóa pipeline build, lint, test và triển khai liên tục",
+      "Cấu hình giới hạn truy cập, HTTPS và ghi nhận log có cấu trúc"
+    ],
+    "requirements": [
+      "Sử dụng thành thạo dòng lệnh",
+      "Đã từng triển khai ứng dụng web"
+    ],
+    "status": "Published",
+    "startDayOffset": -3,
+    "endDayOffset": 60,
+    "maxStudents": 80,
+    "estimatedDuration": "7 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-cloud-ops"
+  },
+  {
+    "title": "Chiến lược Tăng trưởng Số & Phân tích Ra mắt Sản phẩm",
+    "slug": "digital-growth-product-launch",
+    "description": "Kết nối định vị sản phẩm, phễu thu hút người dùng, vòng lặp giữ chân và chỉ số cohort thành kế hoạch ra mắt bài bản.",
+    "thumbnail": "/src/assets/images/course_digital_marketing_1795957011622.jpg",
+    "categoryIndex": 4,
+    "teacherIndex": 1,
+    "level": "Beginner",
+    "objectives": [
+      "Xác định thông điệp chân dung khách hàng mục tiêu và chỉ số chuyển đổi",
+      "Thiết kế trang đích tối ưu dựa trên dữ liệu hành vi thực tế",
+      "Triển khai thử nghiệm A/B có kiểm chứng tránh chỉ số ảo"
+    ],
+    "requirements": [
+      "Quan tâm tới ra mắt sản phẩm và tăng trưởng số"
+    ],
+    "status": "Published",
+    "startDayOffset": 2,
+    "endDayOffset": 40,
+    "maxStudents": 180,
+    "estimatedDuration": "5 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-growth"
+  },
+  {
+    "title": "Mẫu thiết kế TypeScript & Tối ưu Hiệu năng Frontend",
+    "slug": "typescript-frontend-performance",
+    "description": "Viết ứng dụng React an toàn kiểu dữ liệu với kiến trúc state sạch, tách bundle hợp lý, tối ưu render và kiểm thử tự động.",
+    "thumbnail": "/src/assets/images/course_fullstack_web_1795957010160.jpg",
+    "categoryIndex": 0,
+    "teacherIndex": 0,
+    "level": "Advanced",
+    "objectives": [
+      "Mô hình hóa kiểu dữ liệu chặt chẽ và hợp đồng API an toàn bằng TypeScript",
+      "Loại bỏ re-render dư thừa và tối ưu tốc độ tải trang",
+      "Viết kiểm thử đơn vị ổn định với node:test"
+    ],
+    "requirements": [
+      "Từ 6 tháng kinh nghiệm React trở lên"
+    ],
+    "status": "Published",
+    "startDayOffset": 5,
+    "endDayOffset": 48,
+    "maxStudents": 90,
+    "estimatedDuration": "6 tuần",
+    "meetingUrl": "https://meet.google.com/bigbang-ts-perf"
+  }
+]

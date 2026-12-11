@@ -1,0 +1,17 @@
+[
+  {
+    "fullName": "TS. Trần Thảo Vy",
+    "email": "sarah.chen@bigbangclass.edu",
+    "bio": "Kiến trúc sư Full-Stack với 11 năm xây dựng hệ thống TypeScript & React phân tán."
+  },
+  {
+    "fullName": "ThS. Lê Hoàng Nam",
+    "email": "marcus.reed@bigbangclass.edu",
+    "bio": "Chuyên gia Thiết kế Sản phẩm số, hệ thống Design Token và trải nghiệm đa thiết bị."
+  },
+  {
+    "fullName": "Cô Nguyễn Khánh Linh",
+    "email": "linh.nguyen@bigbangclass.edu",
+    "bio": "Trưởng nhóm Khoa học Dữ liệu & Hạ tầng Đám mây đồng hành cùng các lớp đại học."
+  }
+]
