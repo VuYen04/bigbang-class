@@ -1,0 +1,58 @@
+[
+  {
+    "_id": "6b116103ddd8b9b131e35861",
+    "course": "6b116103ddd8b9b131e3580d",
+    "title": "Cột mốc 1: Thiết kế REST API & Lược đồ Mongoose",
+    "description": "Nộp bản tóm tắt kiến trúc và mẫu schema Mongoose cho User, Course và Enrollment kèm chỉ mục kết hợp.",
+    "dueDate": "2026-12-07T12:30:59.512Z",
+    "maxScore": 100,
+    "allowLateSubmission": true,
+    "status": "Published",
+    "attachments": [],
+    "__v": 0,
+    "createdAt": "2026-12-03T12:30:59.512Z",
+    "updatedAt": "2026-12-03T12:30:59.512Z"
+  },
+  {
+    "_id": "6b116103ddd8b9b131e35862",
+    "course": "6b116103ddd8b9b131e3580d",
+    "title": "Cột mốc 2: Thực hành Xác thực JWT & Thông báo Socket.io",
+    "description": "Trình bày chiến lược làm mới token và cách đồng bộ sự kiện Socket.io thời gian thực với dữ liệu MongoDB.",
+    "dueDate": "2026-12-01T12:30:59.512Z",
+    "maxScore": 100,
+    "allowLateSubmission": true,
+    "status": "Published",
+    "attachments": [],
+    "__v": 0,
+    "createdAt": "2026-12-03T12:30:59.512Z",
+    "updatedAt": "2026-12-03T12:30:59.512Z"
+  },
+  {
+    "_id": "6b116103ddd8b9b131e35863",
+    "course": "6b116103ddd8b9b131e3580e",
+    "title": "Đánh giá Thiết kế: Kiểm tra Tương phản Sáng & Tối",
+    "description": "Kiểm định bảng điều khiển học tập theo chuẩn WCAG AA và đề xuất bảng token màu cải tiến.",
+    "dueDate": "2026-12-10T12:30:59.512Z",
+    "maxScore": 50,
+    "allowLateSubmission": true,
+    "status": "Published",
+    "attachments": [],
+    "__v": 0,
+    "createdAt": "2026-12-03T12:30:59.512Z",
+    "updatedAt": "2026-12-03T12:30:59.512Z"
+  },
+  {
+    "_id": "6b116103ddd8b9b131e35864",
+    "course": "6b116103ddd8b9b131e3580f",
+    "title": "Báo cáo Phân tích Giữ chân Học viên theo Cohort",
+    "description": "Phân tích tỷ lệ duy trì học tập trong 6 tuần và chỉ ra các điểm chuyển biến quan trọng.",
+    "dueDate": "2026-12-05T12:30:59.512Z",
+    "maxScore": 100,
+    "allowLateSubmission": false,
+    "status": "Published",
+    "attachments": [],
+    "__v": 0,
+    "createdAt": "2026-12-03T12:30:59.512Z",
+    "updatedAt": "2026-12-03T12:30:59.512Z"
+  }
+]
